@@ -35,6 +35,37 @@ video_downloader/
 
 
 
-НАЧАЛО
+################   НАЧАЛО
 
 python3 -m venv venv
+
+
+################    GIT
+
+# Создать dev от main
+git checkout main
+git pull
+git checkout -b dev
+git push -u origin dev
+
+# Создать feature-ветку
+git checkout dev
+git pull
+git checkout -b feature/alex
+
+# Добавить изменения
+git add .
+git commit -m "feat: описание"
+
+# Пушить feature
+git push -u origin feature/alex
+
+# Обновить dev перед созданием feature
+git checkout dev
+git pull
+
+# Слить dev в main (только после теста)
+git checkout main
+git pull
+git merge dev
+git push
